@@ -124,6 +124,17 @@ footer a{color:#E6D3A6}
   .guar{flex-direction:column;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* aviso de cookies */
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--gold);border-radius:16px;box-shadow:0 12px 34px rgba(58,42,20,.22);padding:18px 20px;display:none}
+.ck.show{display:block}
+.ck p{font-size:.92rem;color:var(--ink2);margin-bottom:12px}
+.ck p a{color:var(--gold-d)}
+.ck .ck-btns{display:flex;gap:10px;flex-wrap:wrap}
+.ck button{font:inherit;font-weight:700;font-size:.95rem;border-radius:999px;padding:10px 22px;cursor:pointer;border:1px solid var(--gold-d)}
+.ck .ck-yes{background:var(--gold-d);color:#fff}
+.ck .ck-no{background:transparent;color:var(--gold-d)}
+.ck button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -298,6 +309,52 @@ footer a{color:#E6D3A6}
   v.addEventListener('pause',function(){ if(!v.ended && v.currentTime<1) box.classList.remove('playing'); });
   v.addEventListener('ended',function(){box.classList.remove('playing');});
   v.addEventListener('error',function(){msg('Não foi possível carregar o vídeo. Atualize a página e tente novamente.');});
+})();
+</script>
+
+<div class="ck" id="ck" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+  <p>Usamos cookies essenciais para o site funcionar e, com a sua autorização, cookies de marketing para medir os resultados dos nossos anúncios. Saiba mais na <a href="privacidade.html">Política de Privacidade</a>.</p>
+  <div class="ck-btns">
+    <button type="button" class="ck-yes" id="ck-yes">Aceitar</button>
+    <button type="button" class="ck-no" id="ck-no">Recusar</button>
+  </div>
+</div>
+
+<script>
+/* ===== PIXEL DA META =====
+   Cole aqui o ID do pixel (só números), entre as aspas. Ex.: var PIXEL_ID = '123456789012345';
+   O pixel só é carregado se o visitante clicar em "Aceitar". */
+var PIXEL_ID = '1171528575462400';
+
+(function(){
+  var KEY='ck_consent';
+  function get(){ try{return localStorage.getItem(KEY);}catch(e){return null;} }
+  function set(v){ try{localStorage.setItem(KEY,v);}catch(e){} }
+  function loadPixel(){
+    if(!PIXEL_ID || window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    var P={content_name:'Protocolo Ora et Labora',content_category:'Oracao',content_ids:['G108753351P'],content_type:'product',value:14.90,currency:'EUR'};
+    fbq('init',PIXEL_ID); fbq('track','PageView');
+    /* ViewContent: quando a secção da oferta aparece no ecrã (1x por visita) */
+    var off=document.getElementById('oferta'), vc=false;
+    function fireVC(){ if(!vc){ vc=true; fbq('track','ViewContent',P); } }
+    if(off && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ fireVC(); o.disconnect(); } }); },{threshold:0.4}).observe(off);
+    }
+    /* InitiateCheckout: clique no botão que leva ao checkout da Hotmart */
+    document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){
+      a.addEventListener('click',function(){ fbq('track','InitiateCheckout',P); });
+    });
+  }
+  var box=document.getElementById('ck'), c=get();
+  if(c==='yes'){ loadPixel(); }
+  else if(c!=='no'){ box.classList.add('show'); }
+  document.getElementById('ck-yes').addEventListener('click',function(){ set('yes'); box.classList.remove('show'); loadPixel(); });
+  document.getElementById('ck-no').addEventListener('click',function(){ set('no'); box.classList.remove('show'); });
 })();
 </script>
 </body>
