@@ -357,5 +357,19 @@ var PIXEL_ID = '1171528575462400';
   document.getElementById('ck-no').addEventListener('click',function(){ set('no'); box.classList.remove('show'); });
 })();
 </script>
+
+<script>
+/* Passa os parâmetros do URL (src, sck, utm_*, fbclid, etc.) para os links do checkout da Hotmart */
+(function(){
+  var q=new URLSearchParams(location.search); if(![...q.keys()].length) return;
+  document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){
+    try{
+      var u=new URL(a.href);
+      q.forEach(function(v,k){ if(k!=='off' && !u.searchParams.has(k)) u.searchParams.set(k,v); });
+      a.href=u.toString();
+    }catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
