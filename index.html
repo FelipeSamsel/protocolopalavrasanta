@@ -33,8 +33,10 @@ section{padding:72px 0}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(30,138,63,.5)}
 .btn-buy{background:linear-gradient(180deg,#34B35A,#1E8A3F);box-shadow:0 6px 18px rgba(30,138,63,.38);font-size:1.15rem;animation:pulse 2.2s ease-in-out infinite}
 .btn-buy:hover{box-shadow:0 10px 26px rgba(30,138,63,.5)}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@media(prefers-reduced-motion:reduce){.btn-buy{animation:none}}
+@keyframes pulse{0%{transform:scale(1);box-shadow:0 6px 18px rgba(30,138,63,.38),0 0 0 0 rgba(52,179,90,.55)}50%{transform:scale(1.04);box-shadow:0 6px 18px rgba(30,138,63,.38),0 0 0 0 rgba(52,179,90,.55)}100%{transform:scale(1);box-shadow:0 6px 18px rgba(30,138,63,.38),0 0 0 18px rgba(52,179,90,0)}}
+.btn{animation:pulse 2.2s ease-in-out infinite}
+.btn:hover{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.btn,.btn-buy{animation:none}}
 .btn:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .cta-row{text-align:center;margin-top:40px}
 .micro{font-size:.88rem;color:var(--ink2);margin-top:12px}
@@ -120,7 +122,7 @@ footer a{color:#E6D3A6}
 @media(max-width:800px){
   section{padding:54px 0}
   .hero .wrap{grid-template-columns:1fr}
-  .hero .cover{order:-1;max-width:290px}
+  .hero .cover{order:1;max-width:290px}
   .hero{text-align:center}.hero p.lead{margin-left:auto;margin-right:auto}
   .guar{flex-direction:column;text-align:center}
 }
@@ -156,7 +158,16 @@ footer a{color:#E6D3A6}
 .hero .cover.mock{max-width:540px}
 .offer .cover.mock{max-width:330px}
 .receive .cover.mock{max-width:500px;margin:0 auto}
-@media(max-width:800px){.receive{grid-template-columns:1fr}.hero .cover.mock{max-width:360px}.receive .cover.mock{max-width:380px}}
+@media(max-width:800px){.receive{grid-template-columns:1fr}.hero .cover.mock{max-width:280px;margin-top:8px}.receive .cover.mock{max-width:380px}}
+
+@media(max-width:800px){
+  .hero{padding:26px 0 44px}
+  .hero .wrap{gap:22px}
+  .badge{font-size:.8rem;padding:4px 12px;margin-bottom:12px}
+  .hero p.lead{font-size:1rem;margin:12px auto 18px}
+  .hero-points{margin:-4px auto 18px;gap:6px}
+  .hero-points li{font-size:.95rem}
+}
 </style>
 </head>
 <body>
