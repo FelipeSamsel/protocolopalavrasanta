@@ -7,6 +7,15 @@
 <meta name="description" content="21 dias de oração guiada, com cerca de 6 minutos por dia, para quem atravessa dificuldades financeiras e quer entregar esta fase a Deus.">
 <meta property="og:title" content="Protocolo Ora et Labora: 21 Dias de Oração em Tempos de Aperto Financeiro">
 <meta property="og:description" content="21 dias de oração guiada, com cerca de 6 minutos por dia.">
+<!-- VTurb: carregamento mais rápido da mini VSL -->
+<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+<link rel="preload" href="https://scripts.converteai.net/570e74e7-3cb5-4d18-9048-86d7a6bb3982/players/6b184f6a004fc92b192351c1/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+<link rel="preload" href="https://cdn.converteai.net/570e74e7-3cb5-4d18-9048-86d7a6bb3982/6b184f2b958b2d413e885b4a/main.m3u8" as="fetch">
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="dns-prefetch" href="https://images.converteai.net">
+<link rel="dns-prefetch" href="https://license.vturb.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,6 +30,8 @@ html{scroll-behavior:smooth}
 body{font-family:'Nunito Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15;color:var(--ink)}
 h1{font-size:clamp(1.8rem,4.6vw,2.8rem)}
+.hero h1{font-weight:500}
+.h1-hl{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:6px}
 h2{font-size:clamp(1.8rem,4.5vw,2.6rem);text-align:center;margin-bottom:.6rem}
 h3{font-size:1.45rem;margin-bottom:.4rem}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
@@ -168,6 +179,50 @@ footer a{color:#E6D3A6}
   .hero-points{margin:-4px auto 18px;gap:6px}
   .hero-points li{font-size:.95rem}
 }
+
+/* mini VSL no topo */
+.hero .vsl{width:100%;max-width:400px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+@media(max-width:800px){
+  .hero .wrap>div:first-child{display:contents}
+  .hero .wrap{display:flex;flex-direction:column;align-items:center;gap:0}
+  .hero .badge{order:1}.hero h1{order:2}.hero .vsl{order:3;max-width:340px;margin:16px auto 6px}
+  .hero .btn{order:4;margin-top:14px}.hero .micro{order:5}.hero p.lead{order:6}.hero-points{order:7}
+}
+
+/* dois planos */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:900px;margin:0 auto;align-items:stretch}
+.plan{position:relative;border-radius:26px;padding:34px 28px 28px;display:flex;flex-direction:column;text-align:left}
+.plan h3{font-size:2rem;margin-bottom:2px}
+.plan-tag{font-size:.92rem;margin-bottom:18px}
+.plan-basic{background:#EBDFC8;color:var(--ink)}
+.plan-basic .plan-tag{color:var(--ink2)}
+.plan-full{background:#2A2119;color:#FBF5EA;box-shadow:0 22px 50px rgba(42,33,25,.35)}
+.plan-full h3{color:#FBF5EA}.plan-full .plan-tag{color:#C9BBA3}
+.plan-badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--gold-d);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 16px;border-radius:999px;white-space:nowrap}
+.plan-list{list-style:none;display:grid;gap:10px;margin:0 0 18px;padding:0}
+.plan-list li{position:relative;padding-left:30px;font-size:.97rem}
+.plan-list li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;background:rgba(143,102,36,.14);color:var(--gold-d)}
+.plan-full .plan-list li::before{background:rgba(230,211,166,.16);color:var(--gold-l)}
+.plan-list.strong li{font-weight:700}
+.plan-list.locked li{color:#9A8B73;text-decoration:line-through}
+.plan-list.locked li::before{content:"🔒";background:none;font-size:.8rem;filter:grayscale(1);opacity:.6}
+.plan-only{font-size:.8rem;font-weight:700;color:var(--ink2);padding-top:16px;border-top:1px solid rgba(58,42,20,.14);margin-bottom:12px}
+.plan-only.gold{color:var(--gold-l);border-top-color:rgba(255,255,255,.12)}
+.plan-foot{margin-top:auto;text-align:center;padding-top:14px}
+.plan-was{font-size:.88rem;font-weight:700;color:var(--gold-l);margin-bottom:2px}
+.plan-price{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:700;line-height:1}
+.plan-price small{font-size:1.6rem;margin-left:4px}
+.plan-full .plan-price{color:#fff}
+.plan-note{font-size:.85rem;opacity:.75;margin:4px 0 18px}
+.plan .btn{display:block;width:100%;text-align:center}
+.btn-plan-light{background:#FFFCF5;color:var(--ink);box-shadow:0 4px 14px rgba(58,42,20,.12);animation:none;border:1px solid rgba(58,42,20,.08)}
+.btn-plan-light:hover{background:#fff}
+.plans-foot{text-align:center;color:var(--ink2);font-size:.92rem;margin-top:26px}
+@media(max-width:800px){
+  .plans{grid-template-columns:1fr;gap:34px}
+  .plan-full{order:-1}
+  .plan{padding:30px 22px 24px}
+}
 </style>
 </head>
 <body>
@@ -178,8 +233,8 @@ footer a{color:#E6D3A6}
   <div class="wrap">
     <div>
       <span class="badge">21 dias de oração guiada • cerca de 6 minutos por dia</span>
-      <h1>Bastam 6 minutos do seu dia para entregar a Deus o peso desta fase, antes que as preocupações comecem a correr</h1>
-      <p class="lead">O Protocolo Ora et Labora acompanha-o durante 21 dias com orações curtas, em áudio e vídeo, para voltar a ter paz, confiança e rumo enquanto trabalha para sair deste momento.</p>
+      <h1>Bastam 6 minutos por dia para entregar a Deus o peso de <strong class="h1-hl">não conseguir dar à sua família aquilo de que ela precisa</strong></h1>
+      <p class="lead" style="font-weight:700">Assim como São Bento confiou a Deus a sua proteção, durante 21 dias vai pedir essa mesma proteção para a sua casa e para a sua família, nos meses em que o dinheiro não chega para tudo.</p>
       <ul class="hero-points">
         <li>21 orações guiadas, uma por dia</li>
         <li>Cerca de 6 minutos cada</li>
@@ -188,7 +243,9 @@ footer a{color:#E6D3A6}
       <a class="btn" href="#oferta">Quero começar os meus 21 dias</a>
       <p class="micro">Compra 100% segura • Acesso imediato</p>
     </div>
-    <img class="cover mock" src="hero-mockup.png" alt="O que recebe: vídeos e áudios das orações, Livro de Orações e Planner" width="900" height="838" fetchpriority="high">
+    <div class="vsl">
+      <vturb-smartplayer id="vid-6b184f6a004fc92b192351c1" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 125% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/570e74e7-3cb5-4d18-9048-86d7a6bb3982/players/6b184f6a004fc92b192351c1/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+    </div>
   </div>
 </header>
 
@@ -289,24 +346,53 @@ footer a{color:#E6D3A6}
 
 <section class="alt" id="oferta">
   <div class="wrap">
-    <h2>Comece hoje o seu Protocolo de 21 dias</h2>
-    <p class="sub">Um acesso, tudo incluído, com garantia.</p>
-    <div class="offer">
-      <h3>Protocolo Ora et Labora: 21 Dias de Oração em Tempos de Aperto Financeiro</h3>
-      <img class="cover mock" src="hero-mockup.png" alt="O que recebe: vídeos e áudios das orações, Livro de Orações e Planner" width="900" height="838" loading="lazy">
-      <ul>
-        <li>22 vídeos com a oração de cada dia</li>
-        <li>22 áudios para ouvir onde quiser</li>
-        <li>Livro de Orações em PDF para imprimir</li>
-        <li>Planner dos 21 dias</li>
-      </ul>
-      <div class="price">14,90<small>€</small></div>
-      <p class="perday">Menos de 0,71 € por dia de oração</p>
-      <p class="micro" style="margin-bottom:20px">Pagamento único • Acesso imediato</p>
-      <a class="btn btn-buy" href="https://pay.hotmart.com/G108753351P?off=pdtyw7t1" style="display:block">Quero o meu acesso agora</a>
-      <p class="micro">Pagamento 100% seguro • Garantia de 14 dias</p>
-      <p class="pay">MB WAY · Multibanco · Cartão</p>
+    <h2>Escolha como quer fazer os seus 21 dias</h2>
+    <p class="sub">As mesmas 21 orações nos dois planos. O Completo traz também o material para acompanhar cada dia.</p>
+    <div class="plans">
+      <div class="plan plan-basic">
+        <h3>Essencial</h3>
+        <p class="plan-tag">Só as orações</p>
+        <ul class="plan-list">
+          <li>22 vídeos com a oração de cada dia</li>
+          <li>22 áudios para ouvir onde quiser</li>
+          <li>Acesso imediato e vitalício</li>
+        </ul>
+        <p class="plan-only">Só no plano Completo</p>
+        <ul class="plan-list locked">
+          <li>Livro de Orações em PDF para imprimir</li>
+          <li>Planner dos 21 dias</li>
+          <li>Como continuar depois dos 21 dias</li>
+        </ul>
+        <div class="plan-foot">
+          <div class="plan-price">9,90<small>€</small></div>
+          <p class="plan-note">Pagamento único</p>
+          <a class="btn btn-plan-light" href="https://pay.hotmart.com/G108753351P?off=wa3b26pz" data-value="9.90">Quero o Essencial →</a>
+        </div>
+      </div>
+      <div class="plan plan-full">
+        <span class="plan-badge">Recomendado</span>
+        <h3>Completo</h3>
+        <p class="plan-tag">As orações e tudo para acompanhar</p>
+        <ul class="plan-list">
+          <li>22 vídeos com a oração de cada dia</li>
+          <li>22 áudios para ouvir onde quiser</li>
+          <li>Acesso imediato e vitalício</li>
+        </ul>
+        <p class="plan-only gold">Já incluídos</p>
+        <ul class="plan-list strong">
+          <li>Livro de Orações em PDF para imprimir</li>
+          <li>Planner dos 21 dias</li>
+          <li>Como continuar depois dos 21 dias</li>
+        </ul>
+        <div class="plan-foot">
+          <p class="plan-was">Menos de 0,71 € por dia de oração</p>
+          <div class="plan-price">14,90<small>€</small></div>
+          <p class="plan-note">Pagamento único</p>
+          <a class="btn btn-buy" href="https://pay.hotmart.com/G108753351P?off=pdtyw7t1" data-value="14.90">Quero o Completo →</a>
+        </div>
+      </div>
     </div>
+    <p class="plans-foot">Por mais 5 €, o Completo junta o Livro de Orações e o Planner às mesmas orações.<br>Os dois planos têm garantia de 14 dias • MB WAY · Multibanco · Cartão</p>
   </div>
 </section>
 
@@ -332,8 +418,8 @@ footer a{color:#E6D3A6}
     <details><summary>O pagamento é seguro?</summary><p>Sim. O pagamento é processado pela Hotmart, uma das maiores plataformas de produtos digitais, e os seus dados de pagamento não passam por nós.</p></details>
     <details><summary>Quanto tempo leva cada oração?</summary><p>Cerca de 6 minutos por dia. Pode rezar de manhã, na pausa do trabalho ou antes de dormir.</p></details>
     <details><summary>Preciso de ser católico para participar?</summary><p>O protocolo é um convite à oração e à confiança em Deus, aberto a todos os que desejam rezar durante este período.</p></details>
-    <details><summary>Posso ouvir as orações em vez de as ver?</summary><p>Sim. Cada dia tem uma oração em vídeo e a mesma oração em áudio, além do texto no Livro de Orações.</p></details>
-    <details><summary>Posso imprimir o material?</summary><p>Sim. O Livro de Orações e o planner foram feitos para impressão.</p></details>
+    <details><summary>Posso ouvir as orações em vez de as ver?</summary><p>Sim. Cada dia tem uma oração em vídeo e a mesma oração em áudio. No plano Completo tem também o texto no Livro de Orações.</p></details>
+    <details><summary>Posso imprimir o material?</summary><p>Sim. No plano Completo, o Livro de Orações e o Planner vêm em PDF, feitos para impressão.</p></details>
     <details><summary>O protocolo garante resultados financeiros?</summary><p>Não. O protocolo é um material de fé e de apoio espiritual e não promete ganhos nem resultados financeiros. A oração fortalece o coração, e a mudança vem com a sua ação e o seu trabalho.</p></details>
     <details><summary>E se eu não gostar?</summary><p>Tem 14 dias de garantia. Basta enviar-nos um e-mail e devolvemos 100% do valor.</p></details>
     <div class="cta-row"><a class="btn" href="#oferta">Quero o meu acesso agora</a></div>
@@ -407,7 +493,7 @@ var PIXEL_ID = '1171528575462400';
     }
     /* InitiateCheckout: clique no botão que leva ao checkout da Hotmart */
     document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){
-      a.addEventListener('click',function(){ fbq('track','InitiateCheckout',P); });
+      a.addEventListener('click',function(){ var v=parseFloat(a.getAttribute('data-value')); fbq('track','InitiateCheckout', v ? Object.assign({},P,{value:v}) : P); });
     });
   }
   var box=document.getElementById('ck'), c=get();
