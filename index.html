@@ -223,6 +223,24 @@ footer a{color:#E6D3A6}
   .plan-full{order:-1}
   .plan{padding:30px 22px 24px}
 }
+.recebe-mock{display:block;max-width:560px;width:100%;margin:10px auto 26px}
+@media(max-width:800px){.recebe-mock{max-width:340px}}
+
+/* empilhamento de valor */
+.stack{max-width:680px;margin:0 auto;display:grid;gap:12px}
+.stack-item{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stack-ico{font-size:1.5rem;line-height:1;flex:0 0 auto;margin-top:2px}
+.stack-item b{display:block;font-size:1.05rem;color:var(--ink)}
+.stack-item span{color:var(--ink2);font-size:.95rem}
+.stack-total{text-align:center;margin-top:10px;padding:16px;border-radius:14px;background:#FFF6DF;border:1px dashed var(--gold);color:var(--ink);font-size:1.05rem}
+/* ancoragem */
+.plan-anchor{display:inline-block;background:rgba(230,211,166,.15);color:var(--gold-l);font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:999px;margin-bottom:8px}
+/* recapitulação */
+.recap{max-width:720px;margin:0 auto;text-align:center;background:var(--card);border:2px solid var(--gold-l);border-radius:20px;padding:32px 26px}
+.recap h2{font-size:clamp(1.5rem,3.6vw,2rem)}
+.recap p{color:var(--ink2);margin:10px auto 0;max-width:560px}
+.recap .recap-price{color:var(--ink);margin:14px auto 20px}
+@media(max-width:800px){.stack-item{padding:14px}.recap{padding:26px 18px}}
 </style>
 </head>
 <body>
@@ -272,22 +290,9 @@ footer a{color:#E6D3A6}
 
 <section class="alt">
   <div class="wrap">
-    <h2>Veja e ouça o que vai receber</h2>
-    <p class="sub">Ouça o início da oração do Dia 8 e veja as páginas que pode imprimir para acompanhar cada dia. Cada oração completa tem cerca de 6 minutos.</p>
-    <div class="trio">
-      <figure class="page l"><img src="livro.jpg" alt="Página do Livro de Orações: Dia 1, Confiança" width="745" height="1053" loading="lazy"><figcaption>Livro de Orações para imprimir</figcaption></figure>
-      <figure class="vid">
-        <div class="video">
-          <video controls playsinline preload="metadata" poster="poster.jpg" controlsList="nodownload noplaybackrate" disablePictureInPicture disableRemotePlayback oncontextmenu="return false" aria-label="Excerto da oração do Dia 8">
-            <source src="dia8-exemplo.mp4" type="video/mp4">
-            O seu browser não suporta vídeo.
-          </video>
-          <button type="button" class="play-btn" aria-label="Ver o excerto da oração"></button>
-        </div>
-        <figcaption>Excerto da oração do Dia 8 · Libertação do medo</figcaption>
-      </figure>
-      <figure class="page r"><img src="planner.jpg" alt="Planner dos 21 dias" width="745" height="1053" loading="lazy"><figcaption>Planner dos 21 dias</figcaption></figure>
-    </div>
+    <h2>Veja o que vai receber</h2>
+    <p class="sub">As orações em vídeo e em áudio, o Livro de Orações e o Planner para acompanhar cada dia. Cada oração tem cerca de 6 minutos.</p>
+    <img class="cover mock recebe-mock" src="hero-mockup.png" alt="O que recebe: vídeos e áudios das orações, Livro de Orações e Planner" width="900" height="838" loading="lazy">
     <div class="cta-row"><a class="btn" href="#oferta">Quero o meu acesso agora</a></div>
   </div>
 </section>
@@ -320,21 +325,19 @@ footer a{color:#E6D3A6}
 </section>
 
 <section>
-  <div class="wrap receive">
-    <img class="cover mock" src="hero-mockup.png" alt="O que recebe: vídeos e áudios das orações, Livro de Orações e Planner" width="900" height="838" loading="lazy">
-    <div>
-      <h2 style="text-align:left">Tudo o que recebe</h2>
-      <p style="color:var(--ink2);margin-bottom:22px">Um único acesso com tudo para viver os 21 dias, no telemóvel, tablet ou computador.</p>
-      <ul class="checks">
-        <li><b>22 vídeos</b> com a oração de cada dia</li>
-        <li><b>22 áudios</b> com a mesma oração, para ouvir com auscultadores, no autocarro ou no trabalho</li>
-        <li><b>Livro de Orações em PDF</b>, com o texto de todas as orações, para imprimir e acompanhar enquanto reza</li>
-        <li><b>Planner dos 21 dias</b>, para assinalar cada oração e como se sentiu</li>
-        <li><b>Como continuar depois dos 21 dias</b>: uma oração curta e o índice das 21 palavras, no fim do Livro de Orações</li>
-        <li><b>Acesso imediato</b> após a confirmação do pagamento</li>
-      </ul>
-      <a class="btn" href="#oferta">Quero o meu acesso agora</a>
+  <div class="wrap">
+    <h2>Tudo o que recebe</h2>
+    <p class="sub">Um único acesso com tudo para viver os 21 dias, no telemóvel, tablet ou computador.</p>
+    <div class="stack">
+      <div class="stack-item"><span class="stack-ico">🎬</span><div><b>22 vídeos</b><span>com a oração de cada dia</span></div></div>
+      <div class="stack-item"><span class="stack-ico">🎧</span><div><b>22 áudios</b><span>a mesma oração, para ouvir com auscultadores, no autocarro ou no trabalho</span></div></div>
+      <div class="stack-item"><span class="stack-ico">📖</span><div><b>Livro de Orações em PDF</b><span>o texto de todas as orações, para imprimir e acompanhar enquanto reza</span></div></div>
+      <div class="stack-item"><span class="stack-ico">🗓️</span><div><b>Planner dos 21 dias</b><span>para assinalar cada oração e como se sentiu</span></div></div>
+      <div class="stack-item"><span class="stack-ico">🕯️</span><div><b>Como continuar depois dos 21 dias</b><span>uma oração curta e o índice das 21 palavras, no fim do Livro de Orações</span></div></div>
+      <div class="stack-item"><span class="stack-ico">⚡</span><div><b>Acesso imediato e vitalício</b><span>recebe tudo por e-mail logo após o pagamento</span></div></div>
+      <div class="stack-total">Tudo isto por <b>menos de 0,71 € por dia de oração</b>, menos do que um café.</div>
     </div>
+    <div class="cta-row"><a class="btn" href="#oferta">Quero o meu acesso agora</a></div>
   </div>
 </section>
 
@@ -379,7 +382,7 @@ footer a{color:#E6D3A6}
           <li>Como continuar depois dos 21 dias</li>
         </ul>
         <div class="plan-foot">
-          <p class="plan-was">Menos de 0,71 € por dia de oração</p>
+          <p class="plan-anchor">Menos de 0,71 € por dia, menos do que um café</p>
           <div class="plan-price">14,90<small>€</small></div>
           <p class="plan-note">Pagamento único</p>
           <a class="btn btn-buy" href="https://pay.hotmart.com/G108753351P?off=pdtyw7t1" data-value="14.90">Quero o Completo →</a>
@@ -387,6 +390,17 @@ footer a{color:#E6D3A6}
       </div>
     </div>
     <p class="plans-foot">Por mais 5 €, o Completo junta o Livro de Orações e o Planner às mesmas orações.<br>Os dois planos têm garantia de 14 dias • MB WAY · Multibanco · Cartão</p>
+  </div>
+</section>
+
+<section class="recap-sec">
+  <div class="wrap">
+    <div class="recap">
+      <h2>Não leu tudo? Em resumo:</h2>
+      <p>21 orações guiadas, cerca de 6 minutos por dia, em vídeo, áudio e texto para imprimir. Para entregar a Deus o peso desta fase, um dia de cada vez.</p>
+      <p class="recap-price"><b>Completo: 14,90 €</b> · Essencial: 9,90 € · pagamento único · garantia de 14 dias</p>
+      <a class="btn" href="#oferta">Quero começar agora</a>
+    </div>
   </div>
 </section>
 
